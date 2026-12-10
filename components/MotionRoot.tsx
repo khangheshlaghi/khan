@@ -23,7 +23,7 @@ function whenAssetsReady(root: HTMLElement, onProgress: (p: number) => void) {
   return Promise.all(tasks);
 }
 
-export function MotionRoot() {
+export function MotionRoot({ playIntro = true }: { playIntro?: boolean }) {
   const loaderRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -121,12 +121,15 @@ export function MotionRoot() {
           });
         });
 
-        ScrollTrigger.create({
-          trigger: "#lab",
-          start: "top 55%",
-          end: "bottom 80%",
-          onToggle: (self) => html.classList.toggle("is-night", self.isActive),
-        });
+        const lab = document.querySelector("#lab");
+        if (lab) {
+          ScrollTrigger.create({
+            trigger: lab,
+            start: "top 55%",
+            end: "bottom 80%",
+            onToggle: (self) => html.classList.toggle("is-night", self.isActive),
+          });
+        }
       });
       ScrollTrigger.refresh();
     };
@@ -152,6 +155,18 @@ export function MotionRoot() {
     if (!motion) {
       return () => {
         window.removeEventListener("saeed:lock", onLock);
+      };
+    }
+
+    if (!playIntro) {
+      setupScroll();
+      return () => {
+        cancelled = true;
+        ctx.revert();
+        gsap.ticker.remove(tick);
+        lenis?.destroy();
+        window.removeEventListener("saeed:lock", onLock);
+        html.classList.remove("is-night");
       };
     }
 
@@ -195,7 +210,9 @@ export function MotionRoot() {
       window.removeEventListener("saeed:lock", onLock);
       html.classList.remove("is-night");
     };
-  }, []);
+  }, [playIntro]);
+
+  if (!playIntro) return null;
 
   return (
     <div ref={loaderRef} className="loader" aria-hidden="true">

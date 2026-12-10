@@ -36,7 +36,7 @@ export function About() {
           <div className="about-text" data-fade>
             <p>{about.body}</p>
             <p className="fa" dir="rtl" style={{ opacity: 0.55 }}>
-              سعید محمدی خانقشلاقی — زگوند
+              سعید محمدی خانقشلاقی — سمخ
             </p>
           </div>
         </div>

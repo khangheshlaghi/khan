@@ -845,6 +845,7 @@ html.motion .work-row.in::before {
   height: 112%;
   object-fit: cover;
   object-position: 50% 25%;
+  filter: grayscale(1);
 }
 
 .about-side {
@@ -1508,6 +1509,195 @@ html.motion .work-row.in::before {
   }
   .footer > div:last-child {
     text-align: left;
+    margin-left: 0;
+  }
+}
+
+/* ---------- project ---------- */
+
+.project-top {
+  position: relative;
+  height: 0;
+}
+
+.project {
+  padding-top: 8.2vw;
+  padding-bottom: 4vw;
+}
+
+.project .section-head > div:first-child {
+  width: var(--col);
+}
+
+.project-title {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--gutter);
+  padding-bottom: 2vw;
+}
+
+.project-title h1 {
+  margin: 0;
+  width: calc(var(--col) + var(--col2));
+  font-size: 3.4vw;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+  color: var(--blue);
+}
+
+.project-role {
+  max-width: 22vw;
+  margin-top: 0.4vw;
+}
+
+.plates {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gutter);
+  margin: 0;
+  padding: 0;
+}
+
+.plates-single {
+  grid-template-columns: var(--col) var(--col2);
+}
+
+.plates-single > li {
+  grid-column: 2;
+}
+
+.plate {
+  margin: 0;
+}
+
+.plate img {
+  width: 100%;
+  height: auto;
+  background: var(--ink);
+}
+
+.plate-field {
+  background: var(--white);
+  padding: 2.2vw;
+}
+
+.plate-field img {
+  background: transparent;
+}
+
+.plate figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1vw;
+  align-items: baseline;
+  padding-top: 0.55vw;
+  font-size: var(--fs-s);
+}
+
+.plate figcaption .txt-s {
+  opacity: 0.55;
+  white-space: nowrap;
+}
+
+.rooms {
+  padding-top: 4vw;
+}
+
+.rooms h2 {
+  margin: 0 0 1.2vw;
+  font-size: var(--fs-s);
+  font-weight: 600;
+}
+
+.rooms ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gutter);
+  margin: 0;
+  padding: 0;
+}
+
+.room-still {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--ink);
+  margin-bottom: 0.55vw;
+}
+
+.room-still img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1200ms var(--o6);
+}
+
+.rooms a:hover img {
+  transform: scale(1.06);
+}
+
+.room-name {
+  color: var(--blue);
+}
+
+.project-foot {
+  display: flex;
+  align-items: flex-end;
+  padding-top: 2.4vw;
+  font-size: var(--fs-s);
+  color: var(--blue);
+}
+
+.project-foot > div:first-child {
+  width: calc(var(--col) + var(--col2));
+}
+
+.project-foot a {
+  margin-left: auto;
+}
+
+@media (max-width: 760px) {
+  .project {
+    padding-top: 42vw;
+  }
+  .project .section-head > div:first-child {
+    width: 100%;
+  }
+  .project-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4vw;
+  }
+  .project-title h1 {
+    width: 100%;
+    font-size: 10vw;
+  }
+  .project-role {
+    max-width: none;
+  }
+  .plates,
+  .plates-single,
+  .rooms ul {
+    grid-template-columns: 1fr;
+  }
+  .plates-single > li {
+    grid-column: auto;
+  }
+  .plate-field {
+    padding: 8vw;
+  }
+  .project-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6vw;
+  }
+  .project-foot > div:first-child {
+    width: 100%;
+  }
+  .project-foot a {
     margin-left: 0;
   }
 }

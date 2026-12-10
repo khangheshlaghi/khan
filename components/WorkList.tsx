@@ -15,13 +15,9 @@ export function WorkList() {
       </div>
       <ul className="work-list">
         {projects.map((p, i) => {
-          const Row = p.href ? "a" : "div";
           return (
             <li key={p.slug}>
-              <Row
-                className="work-row"
-                {...(p.href ? { href: p.href, target: "_blank", rel: "noopener noreferrer" } : {})}
-              >
+              <a className="work-row" href={`/work/${p.slug}`}>
                 <div className="work-no">{String(i + 1).padStart(2, "0")}</div>
                 <div className="work-info">
                   <div className="work-role">{p.role}</div>
@@ -39,7 +35,7 @@ export function WorkList() {
                 <div className="work-thumb" data-media>
                   <Duo src={p.image} alt={p.name} />
                 </div>
-              </Row>
+              </a>
             </li>
           );
         })}

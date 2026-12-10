@@ -1,3 +1,11 @@
+export type Plate = {
+  src: string;
+  title: string;
+  note?: string;
+  /** White field behind a mark. Photographs sit on the paper. */
+  field?: boolean;
+};
+
 export type Project = {
   slug: string;
   name: string;
@@ -6,7 +14,9 @@ export type Project = {
   tags: string[];
   year: string;
   image: string;
+  summary: string;
   href?: string;
+  plates?: Plate[];
 };
 
 export type Experience = {
@@ -37,10 +47,10 @@ export const site = {
     { label: "telegram", href: "https://t.me/zegond" },
   ],
   nav: [
-    { label: "work", href: "#work" },
-    { label: "about", href: "#about" },
-    { label: "lab", href: "#lab" },
-    { label: "contact", href: "#contact" },
+    { label: "work", href: "/#work" },
+    { label: "about", href: "/#about" },
+    { label: "lab", href: "/#lab" },
+    { label: "contact", href: "/#contact" },
   ],
 };
 
@@ -55,8 +65,10 @@ export const projects: Project[] = [
     role: "Founder, art director & event curator",
     tags: ["65+ events", "Radio & magazine", "Since 2014"],
     year: "2014—",
-    image: "/media/fav-synth.jpg",
+    image: "/media/lab-mark.png",
     href: "https://www.zegond.com",
+    summary:
+      "The lab's own mark, set large: the quote, then the name. Under it, the rooms on zegond.com.",
   },
   {
     slug: "atg",
@@ -67,6 +79,8 @@ export const projects: Project[] = [
     year: "2022—",
     image: "/media/web-atg.jpg",
     href: "https://www.atgiran.ir",
+    summary:
+      "Planning, art direction and the web application for the Art & Technology Group at the Iranian Informatics Association.",
   },
   {
     slug: "analog-room",
@@ -75,8 +89,13 @@ export const projects: Project[] = [
     role: "Design & development of the web application",
     tags: ["UI / UX", "Development", "Curation"],
     year: "2023",
-    image: "/media/web-analogroom.jpg",
+    image: "/media/fav-synth.jpg",
     href: "https://analogroom.com",
+    summary: "It started on an Aboli. Then the interface, the structure and the build of a platform for listening and curation.",
+    plates: [
+      { src: "/media/fav-synth.jpg", title: "Aboli" },
+      { src: "/media/web-analogroom.jpg", title: "Analog Room", note: "Web app" },
+    ],
   },
   {
     slug: "hikvision-zone",
@@ -87,6 +106,7 @@ export const projects: Project[] = [
     year: "2021—24",
     image: "/media/fav-hikvision.jpg",
     href: "https://www.hikvision.zone",
+    summary: "Brand system, campaigns and digital marketing for Hikvision at FANET.",
   },
   {
     slug: "negron",
@@ -97,6 +117,11 @@ export const projects: Project[] = [
     year: "2013—24",
     image: "/media/negron-ad.jpg",
     href: "https://www.camirancctv.com",
+    summary: "A brand built for security equipment: the name, the identity, and the print that carried it.",
+    plates: [
+      { src: "/media/negron-ad.jpg", title: "Campaign", note: "Print" },
+      { src: "/media/negron-catalog.jpg", title: "NEGRON AHD", note: "Catalogue" },
+    ],
   },
   {
     slug: "wax",
@@ -106,6 +131,7 @@ export const projects: Project[] = [
     tags: ["Key art", "Photography", "Packaging"],
     year: "Film",
     image: "/media/film-wax.jpg",
+    summary: "Key art for the short film: the idea, the photographs, the poster and the DVD cover.",
   },
   {
     slug: "far-from-home",
@@ -115,6 +141,7 @@ export const projects: Project[] = [
     tags: ["Key art", "Photography", "Typography"],
     year: "Film",
     image: "/media/film-far-from-home.jpg",
+    summary: "Poster and photographs for the short film, held by type and one image.",
   },
   {
     slug: "antigone",
@@ -124,6 +151,7 @@ export const projects: Project[] = [
     tags: ["Illustration", "Bilingual type", "Brochure"],
     year: "Stage",
     image: "/media/theater-antigone.jpg",
+    summary: "Illustration and poster for the production, set in two languages, with a brochure beside it.",
   },
   {
     slug: "tbilisi-stickers",
@@ -133,6 +161,7 @@ export const projects: Project[] = [
     tags: ["Open Space of Experimental Art", "Georgian type", "Print"],
     year: "2018",
     image: "/media/theater-stickers.jpg",
+    summary: "Stickers for the Open Space of Experimental Art in Tbilisi, set with Georgian type.",
   },
   {
     slug: "jewelry",
@@ -142,6 +171,7 @@ export const projects: Project[] = [
     tags: ["Web design", "Development", "Art direction"],
     year: "Web",
     image: "/media/web-jewelry.jpg",
+    summary: "An online store taken from the idea through the design and into a working shop.",
   },
   {
     slug: "identities",
@@ -151,6 +181,19 @@ export const projects: Project[] = [
     tags: ["130+ design projects", "7 brands", "Packaging"],
     year: "2014—",
     image: "/media/logos.jpg",
+    summary:
+      "Marks from the identity sheet, each in its own frame. The rose sits with them. More brands can land in this grid the same way.",
+    plates: [
+      { src: "/media/marks/mohammadi-faranak.jpg", title: "Mohammadi Faranak", note: "2016" },
+      {
+        src: "/media/marks/majd.jpg",
+        title: "مرکز گسترش فناوری سینمایی مجد",
+        note: "2016",
+        field: true,
+      },
+      { src: "/media/brand-rose.jpg", title: "Rose", note: "Mark", field: true },
+      { src: "/media/brand-rose-bag.jpg", title: "Rose", note: "Bag", field: true },
+    ],
   },
 ];
 

@@ -5,7 +5,7 @@ export function Nav() {
   return (
     <nav className="nav" aria-label="Main">
       <div data-nav>
-        <a className="li" href="#top">
+        <a className="li" href="/#top">
           saeed®
         </a>
       </div>

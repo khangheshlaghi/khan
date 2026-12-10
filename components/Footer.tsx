@@ -22,7 +22,7 @@ export function Footer() {
         ))}
       </div>
       <div>
-        <a className="li" href="#top">
+        <a className="li" href="/#top">
           back to top ↑
         </a>
       </div>
