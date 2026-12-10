@@ -136,7 +136,6 @@ export function MotionRoot() {
       const rise = gsap.utils.toArray<SVGGElement>(".wm [data-rise]");
       ctx.add(() => {
         gsap.set(rise, { y: 190 });
-        gsap.set(".wm-ring", { scale: 0.2, opacity: 0 });
         gsap.set(".wm", { visibility: "visible" });
 
         const tl = gsap.timeline({ defaults: { ease: EXPO } });
@@ -144,7 +143,6 @@ export function MotionRoot() {
           .to(loader, { clipPath: "inset(0% 0% 100% 0%)", duration: 1.1, ease: "expo.inOut" }, "-=0.1")
           .set(loader, { display: "none" })
           .to(rise, { y: 0, duration: 1.5, stagger: 0.07 }, 0.75)
-          .to(".wm-ring", { scale: 1, opacity: 1, duration: 1.4, clearProps: "transform,opacity" }, 1.05)
           .to("[data-nav]", { opacity: 1, y: 0, duration: 1, stagger: 0.05 }, 0.9)
           .to(".hero [data-split] .w > span", { y: 0, duration: 1.1, stagger: 0.012 }, 1.1)
           .to(".hero [data-media]", { clipPath: "inset(0% 0% 0% 0%)", duration: 1.6 }, 1.0);

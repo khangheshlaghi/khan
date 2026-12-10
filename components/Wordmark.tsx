@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { LiveRing } from "./LiveRing";
 
 // Glyphs are drawn as 24u monoline strokes on a 100u x-height grid.
 const STROKE = 24;
@@ -9,7 +8,6 @@ const GAP = 16;
 const W = 100;
 const X = { s: 0, a: W + GAP, e1: 2 * (W + GAP), e2: 3 * (W + GAP), d: 4 * (W + GAP) };
 const VB = { x: 0, y: -72, w: 5 * W + 4 * GAP, h: 174 };
-const RING_PAD = 30;
 
 const glyph = {
   s: (x: number) => `M${x + 100} 12H${x + 31}A19 19 0 0 0 ${x + 31} 50H${x + 69}A19 19 0 0 1 ${x + 69} 88H${x}`,
@@ -75,13 +73,11 @@ function Svg({ show, className, clipId }: { show: Mode | "both"; className?: str
 export function Wordmark() {
   const [mode, setMode] = useState<Mode>("word");
   const [glitch, setGlitch] = useState(false);
-  const [webgl, setWebgl] = useState(true);
   const rootRef = useRef<HTMLDivElement>(null);
   const busy = useRef(false);
   const current = useRef<Mode>("word");
   const wanted = useRef<Mode>("word");
   const flashTimer = useRef<number | undefined>(undefined);
-  const noWebgl = useCallback(() => setWebgl(false), []);
 
   const run = useCallback(function step() {
     if (busy.current || wanted.current === current.current) return;
@@ -135,13 +131,6 @@ export function Wordmark() {
     };
   }, [flash]);
 
-  const ring = {
-    left: `${((X.a - RING_PAD - VB.x) / VB.w) * 100}%`,
-    top: `${((0 - RING_PAD - VB.y) / VB.h) * 100}%`,
-    width: `${((W + RING_PAD * 2) / VB.w) * 100}%`,
-    height: `${((W + RING_PAD * 2) / VB.h) * 100}%`,
-  };
-
   return (
     <div
       ref={rootRef}
@@ -153,18 +142,6 @@ export function Wordmark() {
       onPointerDown={(e) => e.pointerType !== "mouse" && flash()}
     >
       <Svg className="wm-main" show={mode} clipId="wm-clip-main" />
-      {!webgl && mode === "word" ? (
-        <svg className="wm-ghost" style={{ opacity: 1 }} viewBox={`${VB.x} ${VB.y} ${VB.w} ${VB.h}`} aria-hidden="true">
-          <circle cx={X.a + 50} cy={50} r={11} fill="var(--ink)" />
-        </svg>
-      ) : null}
-      <div
-        className="wm-ring"
-        data-ring
-        style={{ ...ring, opacity: mode === "word" && webgl ? (glitch ? 0.5 : 1) : 0 }}
-      >
-        {webgl ? <LiveRing onUnsupported={noWebgl} /> : null}
-      </div>
       <Svg className="wm-ghost" show="both" clipId="wm-clip-b" />
       <Svg className="wm-ghost red" show="both" clipId="wm-clip-r" />
     </div>

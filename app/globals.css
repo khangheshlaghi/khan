@@ -469,18 +469,6 @@ html:not(.motion) .loader {
   100% { clip-path: inset(100% 0 0 0); transform: translate3d(0, 0, 0); }
 }
 
-.wm-ring {
-  position: absolute;
-  pointer-events: none;
-  transition: opacity 120ms linear;
-}
-
-.wm-ring canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
 .wm-glyph {
   display: inline-block;
 }
@@ -922,14 +910,29 @@ html.motion .work-row.in::before {
     height: 112vw;
   }
   .about-side {
+    flex-direction: column;
     width: 100%;
     padding-left: 0;
   }
   .about-side > div {
+    width: 100%;
     padding-bottom: 10vw;
   }
   .about-side h4 {
     margin-bottom: 4vw;
+  }
+  .stat {
+    align-items: baseline;
+    gap: 0.75em;
+    padding-right: 0;
+  }
+  .stat span {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .stat b {
+    flex: none;
+    white-space: nowrap;
   }
   .about-text p {
     max-width: none;
