@@ -6,7 +6,7 @@ export function Nav() {
     <nav className="nav" aria-label="Main">
       <div data-nav>
         <a className="li" href="/#top">
-          saeed®
+          s eed®
         </a>
       </div>
       <div data-nav>{site.tagline}</div>

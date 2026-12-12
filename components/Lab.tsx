@@ -4,7 +4,7 @@ import { Split } from "./Split";
 
 function Stencil() {
   return (
-    <svg className="stencil" viewBox="0 0 1000 196" role="img" aria-label="ZEGOND">
+    <svg className="stencil" viewBox="0 0 1000 196" role="img" aria-label="XEGOND">
       <defs>
         <mask id="stencil-cut">
           <rect width="1000" height="196" fill="#fff" />
@@ -19,7 +19,7 @@ function Stencil() {
         mask="url(#stencil-cut)"
         style={{ fontSize: 262, fontWeight: 800, letterSpacing: 0 }}
       >
-        ZEGOND
+        XEGOND
       </text>
     </svg>
   );

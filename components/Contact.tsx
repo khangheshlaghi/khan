@@ -56,8 +56,8 @@ export function Contact() {
             {site.email}
           </a>
           <br />
-          <a className="li" href={`tel:${site.phone.replace(/\s/g, "")}`}>
-            {site.phone}
+          <a className="li" href={site.telegram} target="_blank" rel="noopener noreferrer">
+            t.me/saeedkhanqeshlaqi
           </a>
         </div>
         <div data-fade>

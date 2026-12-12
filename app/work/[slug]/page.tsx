@@ -4,7 +4,17 @@ import { Suspense, type ReactNode } from "react";
 import { Footer } from "@/components/Footer";
 import { MotionRoot } from "@/components/MotionRoot";
 import { Nav } from "@/components/Nav";
-import { lab, projects, site } from "@/content/site";
+import { UserPanel } from "@/components/atg/UserPanel";
+import { BrowserFrame, Catalog, Footer as ZivaryabFooter, Header, Home } from "@/components/zivaryab/Zivaryab";
+import { lab, projects, site, type Demo, type Plate } from "@/content/site";
+
+const demos: Record<Demo, { url: string; view: ReactNode; framed?: boolean }> = {
+  "zivaryab-header": { url: "zivaryab.com", view: <Header /> },
+  "zivaryab-home": { url: "zivaryab.com", view: <Home /> },
+  "zivaryab-catalog": { url: "zivaryab.com/طلا-و-جواهر", view: <Catalog /> },
+  "zivaryab-footer": { url: "zivaryab.com", view: <ZivaryabFooter /> },
+  "atg-panel": { url: "atgiran.ir/profile", view: <UserPanel />, framed: false },
+};
 
 type Params = { slug: string };
 
@@ -44,12 +54,13 @@ async function ProjectBody({ params }: { params: Promise<Params> }) {
   const project = projects[index];
   if (!project) notFound();
 
-  const plates = project.plates ?? [{ src: project.image, title: project.name }];
+  const plates = project.plates ?? (project.chapters ? [] : [{ src: project.image, title: project.name }]);
   const showCaptions = Boolean(project.plates);
+  const editorial = project.layout === "editorial";
 
   return (
     <ProjectShell>
-      <article className="wrap project">
+      <article className={editorial ? "wrap project project-editorial" : "wrap project"}>
           <div className="section-head">
             <div>
               <a className="li slash" href="/#work">
@@ -71,27 +82,29 @@ async function ProjectBody({ params }: { params: Promise<Params> }) {
             </div>
           </div>
 
-          <ul className={plates.length > 1 ? "plates" : "plates plates-single"}>
-            {plates.map((plate) => {
-              const persian = /[\u0600-\u06FF]/.test(plate.title);
-              return (
-                <li key={plate.src}>
-                  <figure className={plate.field ? "plate plate-field" : "plate"}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={plate.src} alt={plate.title} />
-                    {showCaptions ? (
-                      <figcaption>
-                        <span className={persian ? "fa" : undefined} dir={persian ? "rtl" : undefined}>
-                          {plate.title}
-                        </span>
-                        {plate.note ? <span className="txt-s">{plate.note}</span> : null}
-                      </figcaption>
-                    ) : null}
-                  </figure>
-                </li>
-              );
-            })}
-          </ul>
+          {plates.length > 0 ? <Plates plates={plates} captions={showCaptions} /> : null}
+
+          {project.chapters?.map((chapter) => (
+            <section className="case" key={chapter.kicker}>
+              <div className="case-head">
+                <div className="case-kicker txt-s slash">{chapter.kicker}</div>
+                <div className="case-text">
+                  <h2>{chapter.title}</h2>
+                  <p>{chapter.body}</p>
+                </div>
+              </div>
+              {chapter.demo ? (
+                demos[chapter.demo].framed === false ? (
+                  demos[chapter.demo].view
+                ) : (
+                  <BrowserFrame url={demos[chapter.demo].url} label={`${project.name} prototype: ${chapter.title}`}>
+                    {demos[chapter.demo].view}
+                  </BrowserFrame>
+                )
+              ) : null}
+              {chapter.plates ? <Plates plates={chapter.plates} captions lazy={editorial} /> : null}
+            </section>
+          ))}
 
           {project.slug === "zegond-lab" ? (
             <section className="rooms">
@@ -119,16 +132,66 @@ async function ProjectBody({ params }: { params: Promise<Params> }) {
                 <div key={tag}>{tag}</div>
               ))}
             </div>
-            {project.href ? (
-              <a className="li" href={project.href} target="_blank" rel="noopener noreferrer">
-                {host(project.href)} ↗
-              </a>
+            {project.href || project.links?.length ? (
+              <div className="project-links">
+                {project.href ? (
+                  <a className="li" href={project.href} target="_blank" rel="noopener noreferrer">
+                    {host(project.href)} ↗
+                  </a>
+                ) : null}
+                {project.links?.map((href) => (
+                  <a key={href} className="li" href={href} target="_blank" rel="noopener noreferrer">
+                    {host(href)} ↗
+                  </a>
+                ))}
+              </div>
             ) : (
               <span />
             )}
           </div>
         </article>
     </ProjectShell>
+  );
+}
+
+function Plates({
+  plates,
+  captions,
+  lazy = false,
+}: {
+  plates: Plate[];
+  captions: boolean;
+  lazy?: boolean;
+}) {
+  const single = plates.length === 1 && !plates[0]?.wide;
+  return (
+    <ul className={single ? "plates plates-single" : "plates"}>
+      {plates.map((plate) => {
+        const persian = /[\u0600-\u06FF]/.test(plate.title);
+        return (
+          <li key={plate.src} className={plate.wide ? "plate-span" : undefined}>
+            <figure className={plate.field ? "plate plate-field" : "plate"}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={plate.src}
+                alt={plate.alt ?? plate.title}
+                width={plate.size?.[0]}
+                height={plate.size?.[1]}
+                loading={lazy ? "lazy" : undefined}
+              />
+              {captions ? (
+                <figcaption>
+                  <span className={persian ? "fa" : undefined} dir={persian ? "rtl" : undefined}>
+                    {plate.title}
+                  </span>
+                  {plate.note ? <span className="txt-s">{plate.note}</span> : null}
+                </figcaption>
+              ) : null}
+            </figure>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
