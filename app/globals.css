@@ -845,6 +845,12 @@ html.motion .work-row.in::before {
   height: 112%;
   object-fit: cover;
   object-position: center;
+  filter: grayscale(1) contrast(1.08) brightness(0.9);
+  transition: filter 1200ms var(--o3);
+}
+
+.about-photo:hover img {
+  filter: grayscale(0) contrast(1) brightness(0.95);
 }
 
 .about-side {
